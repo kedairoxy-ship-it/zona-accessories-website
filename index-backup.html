@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Accessories | Wholesale & Product Sourcing</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #18263d;
+  background: #fff;
+  line-height: 1.7;
+}
+:root {
+  --navy: #102747;
+  --blue: #1c416b;
+  --gold: #c9a96e;
+  --light: #f4f7fb;
+}
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 15px #10274712;
+}
+nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--navy);
+  letter-spacing: 1px;
+}
+.logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nav-links a:hover { color: var(--gold); }
+.hero {
+  background: linear-gradient(120deg, #102747, #244d77);
+  color: white;
+  padding: 110px 0;
+}
+.hero-content { max-width: 760px; }
+.tag {
+  color: #e0c18c;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 22px 0;
+}
+.hero p {
+  color: #e0e8f1;
+  font-size: 17px;
+  max-width: 650px;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #102747;
+  padding: 14px 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 30px;
+}
+.btn:hover { background: white; }
+section { padding: 85px 0; }
+.section-title {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+.section-title small {
+  color: #b18b4e;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.section-title h2 {
+  font-size: 34px;
+  color: var(--navy);
+  margin: 10px 0;
+}
+.section-title p { color: #66758a; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.about-box {
+  background: var(--light);
+  padding: 35px;
+  border-left: 4px solid var(--gold);
+}
+.about-box h3 { margin-bottom: 15px; }
+.about-text p { color: #64748b; margin-bottom: 15px; }
+.services { background: var(--light); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e8edf3;
+  border-radius: 7px;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #10274712;
+}
+.card .number {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+}
+.card h3 { margin: 12px 0; color: var(--navy); }
+.card p { color: #68778b; font-size: 14px; }
+.projects { background: white; }
+.project-card {
+  background: var(--light);
+  border-radius: 7px;
+  padding: 30px;
+  border-bottom: 3px solid var(--gold);
+}
+.project-card h3 { color: var(--navy); margin: 12px 0; }
+.project-card p { color: #68778b; font-size: 14px; }
+.project-label {
+  color: #a27c42;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.notice {
+  text-align: center;
+  color: #7b8796;
+  font-size: 13px;
+  margin-top: 25px;
+}
+.process { background: var(--light); }
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.process-item {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 7px;
+}
+.process-item strong {
+  color: var(--gold);
+  font-size: 26px;
+}
+.process-item h3 { font-size: 16px; margin: 10px 0; }
+.process-item p { font-size: 13px; color: #68778b; }
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+.contact h2 { font-size: 35px; margin-bottom: 15px; }
+.contact p { color: #d8e1eb; }
+.contact .btn { margin-top: 25px; }
+footer {
+  background: #0a1a30;
+  color: #c4cfdd;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+@media(max-width: 750px) {
+  .nav-links { gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 11px; }
+  .logo { font-size: 17px; }
+  .about-grid, .cards { grid-template-columns: 1fr; }
+  .process-list { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 75px 0; }
+  section { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">ZONA <span>ACCESSORIES</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="tag">WHOLESALE • SOURCING • PROCUREMENT</div>
+    <h1>Your Trusted Partner in Wholesale & Product Sourcing</h1>
+    <p>Connecting businesses with the right products. From wholesale supply to China product sourcing, we help simplify your business procurement needs.</p>
+    <a class="btn" href="#contact">Discuss Your Requirements →</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <small>ABOUT US</small>
+      <h2>Connecting Businesses with the Products They Need</h2>
+      <p>Zona Accessories is a business-oriented wholesale and product sourcing partner, dedicated to helping businesses find products that match their needs.</p>
+      <p>We support product procurement, bulk orders, and sourcing from China, providing flexible solutions for different business requirements.</p>
+    </div>
+    <div class="about-box">
+      <h3>Our Commitment</h3>
+      <p>✔ Product sourcing assistance</p>
+      <p>✔ Wholesale and bulk supply</p>
+      <p>✔ Flexible product requests</p>
+      <p>✔ Business-focused service</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <small>WHAT WE DO</small>
+      <h2>Our Services</h2>
+      <p>Practical sourcing and procurement solutions for your business.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="number">01</div>
+        <h3>Wholesale Supply</h3>
+        <p>Product supply solutions for retailers, resellers, and business owners.</p>
+      </div>
+      <div class="card">
+        <div class="number">02</div>
+        <h3>Product Sourcing</h3>
+        <p>Assistance in finding products based on your specifications and requirements.</p>
+      </div>
+      <div class="card">
+        <div class="number">03</div>
+        <h3>China Product Sourcing</h3>
+        <p>Helping businesses explore product options from suppliers in China.</p>
+      </div>
+      <div class="card">
+        <div class="number">04</div>
+        <h3>Purchase Order (PO)</h3>
+        <p>Support for product requests and purchase order arrangements.</p>
+      </div>
+      <div class="card">
+        <div class="number">05</div>
+        <h3>Bulk Orders</h3>
+        <p>Procurement assistance for businesses requiring products in larger quantities.</p>
+      </div>
+      <div class="card">
+        <div class="number">06</div>
+        <h3>Custom Product Requests</h3>
+        <p>Looking for something specific? Tell us what your business needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-title">
+      <small>OUR EXPERIENCE</small>
+      <h2>Projects & Completed Orders</h2>
+      <p>A showcase of product sourcing and procurement projects we have handled.</p>
+    </div>
+    <div class="cards">
+      <div class="project-card">
+        <img src="images/anti-dust-net.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+         <span class="project-label">PROJECT 01</span> 
+        <h3>Anti-Dust Net</h3>
+        <p>Protective mesh stickers designed to help prevent dust from entering smartphone speaker openings.</p>
+      </div>
+      <div class="project-card">
+<img src="images/mini-air-duster.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+        <span class="project-label">PROJECT 02</span>
+        <h3>Spray Cleaner</h3>
+        <p>Cleaning spray designed to remove dust, fingerprints, and oily marks from electronic screens.</p>
+      </div>
+      <div class="project-card">
+<img src="images/accessory-tools.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+
+<span class="project-label">PROJECT 03</span>
+        <h3>SIM Ejector Tool</h3>
+        <p>SIM card removal tools for easy and convenient smartphone maintenance.</p>
+      </div>
+    <div class="project-card">
+<img src="images/cable-protector.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+
+<span class="project-label">PROJECT 04</span>
+        <h3>Cable Protector</h3>
+        <p>Cable protection accessory for everday use.</p>
+      </div>
+    <div class="project-card">
+    <img src="images/tissue-full-set.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+    <span class="project-label">PROJECT 05</span>
+    <h3>Tissue Full Set</h3>
+    <p>Complete cleaning kit for hydrogel and tempered glass installation.</p>
+</div>
+
+<div class="project-card">
+    <img src="images/portable-mini-fan.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+    <span class="project-label">PROJECT 06</span>
+    <h3>Portable Mini Fan</h3>
+    <p>Foldable portable USB fan for everyday use.</p>
+</div>
+    </div>
+    <p class="notice">Project descriptions are introductory examples. Actual order photos and details can be added here.</p>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="section-title">
+      <small>HOW IT WORKS</small>
+      <h2>Simple & Flexible Process</h2>
+      <p>We make product sourcing easier through a straightforward process.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <strong>01</strong>
+        <h3>Tell Us Your Needs</h3>
+        <p>Share your product requirements.</p>
+      </div>
+      <div class="process-item">
+        <strong>02</strong>
+        <h3>Product Search</h3>
+        <p>We help explore suitable product options.</p>
+      </div>
+      <div class="process-item">
+        <strong>03</strong>
+        <h3>Order Confirmation</h3>
+        <p>Discuss details and confirm your order.</p>
+      </div>
+      <div class="process-item">
+        <strong>04</strong>
+        <h3>Order Processing</h3>
+        <p>Proceed with the agreed procurement process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <small style="color:#e0c18c;letter-spacing:2px">LET'S WORK TOGETHER</small>
+    <h2>Looking for the Right Products?</h2>
+    <p>Tell us what your business needs. Our team is ready to assist you.</p>
+    <a class="btn" href="https://wa.me/62XXXXXXXXXX" target="_blank">Contact Us on WhatsApp →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Zona Accessories. All Rights Reserved.</p>
+  <p>Wholesale Supply | Product Sourcing | Business Solutions</p>
+</footer>
+
+</body>
+</html>

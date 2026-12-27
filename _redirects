@@ -1,0 +1,4 @@
+# Aturan pengalihan Netlify untuk website Zona Accessories.
+# index-backup.html adalah file cadangan versi lama dan tidak untuk dilihat pengunjung,
+# sehingga alamatnya dialihkan ke halaman utama. File cadangan tetap tersimpan di project.
+/index-backup.html  /  301!

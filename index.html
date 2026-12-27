@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Accessories | Pemasok dan Mitra Pengadaan Produk</title>
+<meta name="description" content="Zona Accessories membantu bisnis memenuhi kebutuhan produk melalui pasokan grosir, pencarian produk, dan pengadaan dari pemasok lokal maupun luar negeri.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #18263d;
+  background: #fff;
+  line-height: 1.7;
+}
+:root {
+  --navy: #102747;
+  --blue: #1c416b;
+  --gold: #c9a96e;
+  --light: #f4f7fb;
+}
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 15px #10274712;
+}
+nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--navy);
+  letter-spacing: 1px;
+}
+.logo span { color: var(--gold); }
+/* Logo resmi versi web (images/logo-zona-web.png, 525x144 = 3x ukuran tampil) */
+.logo { display: block; line-height: 0; }
+.logo-img { display: block; width: 175px; height: 48px; object-fit: contain; }
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nav-links a:hover { color: var(--gold); }
+.hero {
+  background: linear-gradient(120deg, #102747, #244d77);
+  color: white;
+  padding: 110px 0;
+}
+.hero-content { max-width: 760px; }
+.tag {
+  color: #e0c18c;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 22px 0;
+}
+.hero p {
+  color: #e0e8f1;
+  font-size: 17px;
+  max-width: 650px;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #102747;
+  padding: 14px 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 30px;
+}
+.btn:hover { background: white; }
+section { padding: 85px 0; }
+.section-title {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+.section-title small {
+  color: #b18b4e;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.section-title h2 {
+  font-size: 34px;
+  color: var(--navy);
+  margin: 10px 0;
+}
+.section-title p { color: #66758a; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.about-box {
+  background: var(--light);
+  padding: 35px;
+  border-left: 4px solid var(--gold);
+}
+.about-box h3 { margin-bottom: 15px; }
+.about-text small {
+  color: #b18b4e;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.about-text h2 { color: var(--navy); margin: 10px 0 15px; line-height: 1.3; }
+.about-text p { color: #64748b; margin-bottom: 15px; }
+.services { background: var(--light); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e8edf3;
+  border-radius: 7px;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #10274712;
+}
+.card .number {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+}
+.card h3 { margin: 12px 0; color: var(--navy); }
+.card p { color: #68778b; font-size: 14px; }
+.services-cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.services-cards .card { flex: 0 1 calc((100% - 66px) / 4); }
+.categories { background: white; }
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.category-grid .card { border-top: 3px solid var(--gold); }
+.category-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  padding: 20px;
+}
+.category-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  background: var(--light);
+  margin-bottom: 14px;
+}
+.category-card .number { font-size: 20px; }
+.category-card h3 { margin: 6px 0 2px; font-size: 17px; line-height: 1.35; }
+.category-en { color: #7b8796; font-size: 13px; }
+.category-link {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #a27c42;
+  font-size: 13px;
+  font-weight: bold;
+}
+.category-card:hover .category-link { color: var(--navy); }
+.category-note {
+  text-align: center;
+  color: #7b8796;
+  font-size: 13px;
+  margin-top: 25px;
+}
+.custom { background: var(--light); }
+.custom-box {
+  max-width: 820px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-left: 4px solid var(--gold);
+  border-radius: 7px;
+}
+.custom-box p { color: #64748b; margin-bottom: 15px; }
+.custom-list {
+  list-style: none;
+  margin: 20px 0 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.custom-list li {
+  background: var(--light);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+.custom-box .btn { margin-top: 20px; }
+.custom-box .btn:hover { background: var(--navy); color: white; }
+.projects { background: white; }
+.project-card {
+  background: var(--light);
+  border-radius: 7px;
+  padding: 30px;
+  border-bottom: 3px solid var(--gold);
+}
+.project-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: block;
+  background: white;
+}
+.project-card h3 { color: var(--navy); margin: 12px 0; }
+.project-card p { color: #68778b; font-size: 14px; }
+.project-label {
+  color: #a27c42;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.notice {
+  text-align: center;
+  color: #7b8796;
+  font-size: 13px;
+  margin-top: 25px;
+}
+.process { background: var(--light); }
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.process-item {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 7px;
+}
+.process-item strong {
+  color: var(--gold);
+  font-size: 26px;
+}
+.process-item h3 { font-size: 16px; margin: 10px 0; }
+.process-item p { font-size: 13px; color: #68778b; }
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+.contact h2 { font-size: 35px; margin-bottom: 15px; }
+.contact p { color: #d8e1eb; }
+.contact p a { color: #e0c18c; }
+.contact p a:hover { color: white; }
+.contact .btn { margin-top: 25px; }
+.contact .btn + p { margin-top: 12px; }
+footer {
+  background: #0a1a30;
+  color: #c4cfdd;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+.social { margin-top: 40px; padding-top: 30px; border-top: 1px solid #ffffff1f; }
+.social-intro { margin-bottom: 18px; }
+.social-group { margin-top: 14px; }
+.social-group small { color: #e0c18c; letter-spacing: 2px; font-size: 12px; font-weight: bold; }
+.social-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.social-links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid #e0c18c80; border-radius: 24px; color: white; text-decoration: none; font-size: 14px; font-weight: 600; transition: .2s; }
+.social-links a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+footer a { color: #e0c18c; text-decoration: none; display: inline-block; padding: 4px 2px; }
+footer a:hover { color: white; text-decoration: underline; }
+.footer-links { margin-top: 6px; }
+.nav-links a { white-space: nowrap; }
+@media(max-width: 1100px) {
+  nav { flex-wrap: wrap; justify-content: center; min-height: auto; padding: 12px 0; gap: 6px; }
+  .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 0 22px; }
+  .nav-links a { display: inline-block; padding: 5px 2px; }
+}
+@media(max-width: 1000px) {
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-list { grid-template-columns: repeat(3, 1fr); }
+  .services-cards .card { flex-basis: calc((100% - 22px) / 2); }
+}
+@media(max-width: 750px) {
+  .custom-box { padding: 28px; }
+  .category-grid { gap: 14px; }
+  .category-grid .card { padding: 14px 12px; }
+  .category-grid .card h3 { font-size: 15px; line-height: 1.35; }
+  .category-en { font-size: 12px; }
+  .nav-links { gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 11px; }
+  .nav-links { justify-content: center; gap: 0 14px; }
+  .logo { font-size: 17px; }
+  .logo-img { width: 146px; height: 40px; }
+  .about-grid, .cards { grid-template-columns: 1fr; }
+  .services-cards .card { flex-basis: 100%; }
+  .process-list { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 75px 0; }
+  section { padding: 60px 0; }
+  .social-links a { padding: 10px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home"><img class="logo-img" src="images/logo-zona-web.png" alt="Zona Accessories" width="175" height="48"></a>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#categories">Kategori</a></li>
+      <li><a href="#projects">Produk yang Pernah Kami Tangani</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="tag">GROSIR • PENCARIAN PRODUK • PENGADAAN • PRE-ORDER</div>
+    <h1>Pemasok dan Mitra Pengadaan Produk untuk Bisnis Anda</h1>
+    <p>Kami membantu pelaku usaha mendapatkan produk yang tepat, mulai dari pasokan grosir, pencarian produk, hingga pengadaan produk sesuai kebutuhan bisnis, baik dari pemasok lokal maupun luar negeri. Kami juga melayani pesanan partai besar, Pre-Order, dan permintaan produk khusus.</p>
+    <a class="btn" href="https://wa.me/6282260123235" target="_blank" rel="noopener noreferrer">Diskusikan Kebutuhan Anda →</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <small>TENTANG KAMI</small>
+      <h2>Menghubungkan Bisnis dengan Produk yang Dibutuhkan</h2>
+      <p>Zona Accessories adalah pemasok dan mitra pengadaan produk untuk berbagai kebutuhan bisnis. Kami menyediakan beragam aksesori gadget dan produk pendukung, sekaligus membantu pencarian dan pengadaan produk sesuai permintaan pelanggan.</p>
+      <p>Bekerja sama dengan jaringan pemasok lokal maupun luar negeri, kami melayani kebutuhan grosir, pesanan partai besar, hingga pengadaan produk khusus dengan solusi yang praktis dan fleksibel.</p>
+    </div>
+    <div class="about-box">
+      <h3>Komitmen Kami</h3>
+      <p>✔ Membantu pencarian produk sesuai kebutuhan</p>
+      <p>✔ Melayani pesanan grosir dan partai besar</p>
+      <p>✔ Terbuka untuk permintaan produk khusus dan custom</p>
+      <p>✔ Layanan yang berfokus pada kebutuhan bisnis Anda</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <small>APA YANG KAMI LAKUKAN</small>
+      <h2>Layanan Kami</h2>
+      <p>Solusi pengadaan yang praktis untuk mendukung kelancaran bisnis Anda.</p>
+    </div>
+    <div class="cards services-cards">
+      <div class="card">
+        <div class="number">01</div>
+        <h3>Pasokan Grosir</h3>
+        <p>Penyediaan produk dalam jumlah grosir untuk toko ritel, reseller, dan pelaku usaha, termasuk pesanan partai besar.</p>
+      </div>
+      <div class="card">
+        <div class="number">02</div>
+        <h3>Pencarian Produk</h3>
+        <p>Kami membantu menemukan produk yang sesuai dengan spesifikasi dan kebutuhan bisnis Anda.</p>
+      </div>
+      <div class="card">
+        <div class="number">03</div>
+        <h3>Pengadaan Produk</h3>
+        <p>Kami membantu proses pengadaan dari pemasok lokal maupun luar negeri, mulai dari penawaran harga hingga pengiriman.</p>
+      </div>
+      <div class="card">
+        <div class="number">04</div>
+        <h3>Pre-Order dan Pesanan Khusus</h3>
+        <p>Pemesanan produk yang belum tersedia melalui sistem Pre-Order, termasuk produk khusus dengan custom logo atau branding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-title">
+      <small>KATALOG</small>
+      <h2>Kategori Produk</h2>
+      <p>Pilihan kategori produk yang kami sediakan untuk kebutuhan bisnis Anda.</p>
+    </div>
+    <div class="category-grid">
+      <a class="card category-card" href="kategori/perlindungan-gadget.html">
+        <img class="category-img" src="images/kategori/perlindungan-gadget.svg" alt="Ilustrasi kategori Perlindungan Gadget" loading="lazy">
+        <div class="number">01</div>
+        <h3>Perlindungan Gadget</h3>
+        <span class="category-en">Pelindung Layar, Kamera, dan Port</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/casing-pelindung-gadget.html">
+        <img class="category-img" src="images/kategori/casing-pelindung-gadget.svg" alt="Ilustrasi kategori Casing dan Pelindung Gadget" loading="lazy">
+        <div class="number">02</div>
+        <h3>Casing dan Pelindung Gadget</h3>
+        <span class="category-en">Casing Ponsel dan Tablet</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/daya-pengisian.html">
+        <img class="category-img" src="images/kategori/daya-pengisian.svg" alt="Ilustrasi kategori Daya dan Pengisian" loading="lazy">
+        <div class="number">03</div>
+        <h3>Daya dan Pengisian</h3>
+        <span class="category-en">Power Bank dan Kabel Pengisian</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/aksesori-kabel.html">
+        <img class="category-img" src="images/kategori/aksesori-kabel.svg" alt="Ilustrasi kategori Aksesori Kabel" loading="lazy">
+        <div class="number">04</div>
+        <h3>Aksesori Kabel</h3>
+        <span class="category-en">Pelindung dan Perapi Kabel</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/audio-hiburan.html">
+        <img class="category-img" src="images/kategori/audio-hiburan.svg" alt="Ilustrasi kategori Audio dan Hiburan" loading="lazy">
+        <div class="number">05</div>
+        <h3>Audio dan Hiburan</h3>
+        <span class="category-en">Mikrofon, Earbuds, dan Headphone</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/perlengkapan-kerja.html">
+        <img class="category-img" src="images/kategori/perlengkapan-kerja.svg" alt="Ilustrasi kategori Perangkat Kerja" loading="lazy">
+        <div class="number">06</div>
+        <h3>Perangkat Kerja</h3>
+        <span class="category-en">Pendukung Aktivitas Kerja</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/aksesori-gaya-hidup.html">
+        <img class="category-img" src="images/kategori/aksesori-gaya-hidup.svg" alt="Ilustrasi kategori Aksesori &amp; Produktivitas" loading="lazy">
+        <div class="number">07</div>
+        <h3>Aksesori &amp; Produktivitas</h3>
+        <span class="category-en">Solusi untuk Aktivitas dan Produktivitas</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+      <a class="card category-card" href="kategori/produk-lainnya.html">
+        <img class="category-img" src="images/kategori/produk-lainnya.svg" alt="Ilustrasi kategori Produk Lainnya" loading="lazy">
+        <div class="number">08</div>
+        <h3>Produk Lainnya</h3>
+        <span class="category-en">Produk Custom dan Kebutuhan Khusus</span>
+        <span class="category-link">Lihat Kategori →</span>
+      </a>
+    </div>
+    <p class="category-note">Kategori dan pilihan produk akan terus kami kembangkan. Hubungi kami untuk menanyakan ketersediaan produk tertentu.</p>
+  </div>
+</section>
+
+<section class="custom" id="custom">
+  <div class="container">
+    <div class="section-title">
+      <small>LAYANAN PENGADAAN</small>
+      <h2>Pengadaan Produk &amp; Custom</h2>
+    </div>
+    <div class="custom-box">
+      <p>Butuh produk yang belum ada di katalog kami? Zona Accessories menerima permintaan pengadaan sesuai kebutuhan bisnis Anda, mulai dari pencarian produk, pemesanan khusus melalui sistem Pre-Order, hingga produk dengan custom logo atau branding.</p>
+      <p>Sampaikan kebutuhan Anda kepada tim kami. Kami akan membantu mencarikan produk dan solusi pengadaan yang paling sesuai.</p>
+      <ul class="custom-list">
+        <li>Pencarian Produk</li>
+        <li>Pre-Order</li>
+        <li>Custom Logo / Branding</li>
+      </ul>
+      <a class="btn" href="https://wa.me/6282260123235" target="_blank" rel="noopener noreferrer">Ajukan Permintaan →</a>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-title">
+      <small>PENGALAMAN KAMI</small>
+      <h2>Produk yang Pernah Kami Tangani</h2>
+      <p>Contoh jenis produk yang pernah kami sediakan melalui layanan pengadaan Zona Accessories. Foto yang ditampilkan merupakan foto produk, bukan dokumentasi pesanan pelanggan.</p>
+    </div>
+    <div class="cards">
+      <div class="project-card">
+        <img class="project-img" src="images/anti-dust-net.jpeg" alt="Stiker jaring anti debu untuk speaker ponsel dan penutup port pengisian daya" loading="lazy">
+        <span class="project-label">PRODUK 01</span>
+        <h3>Anti-Dust Net</h3>
+        <p>Stiker jaring untuk lubang speaker dan penutup port pengisian daya agar debu tidak masuk ke perangkat.</p>
+      </div>
+      <div class="project-card">
+        <img class="project-img" src="images/mini-air-duster.jpeg" alt="Spray pembersih layar dengan kain microfiber" loading="lazy">
+        <span class="project-label">PRODUK 02</span>
+        <h3>Spray Cleaner</h3>
+        <p>Semprotan pembersih layar dengan kain microfiber untuk membersihkan debu, sidik jari, dan noda minyak pada ponsel, tablet, dan laptop.</p>
+      </div>
+      <div class="project-card">
+        <img class="project-img" src="images/accessory-tools.jpeg" alt="Pin logam pembuka slot kartu SIM" loading="lazy">
+        <span class="project-label">PRODUK 03</span>
+        <h3>Accessory Tools</h3>
+        <p>Pin logam yang praktis untuk membuka slot kartu SIM pada ponsel dan tablet.</p>
+      </div>
+      <div class="project-card">
+        <img class="project-img" src="images/cable-protector.jpeg" alt="Pelindung kabel spiral pada kabel charger" loading="lazy">
+        <span class="project-label">PRODUK 04</span>
+        <h3>Cable Protector</h3>
+        <p>Pelindung kabel spiral yang membantu mencegah kabel charger tertekuk, patah, atau terkelupas, terutama di dekat konektor.</p>
+      </div>
+      <div class="project-card">
+        <img class="project-img" src="images/tissue-full-set.jpeg" alt="Tissue full set berisi tisu basah, kain kering, stiker pemandu, dan stiker penyerap debu" loading="lazy">
+        <span class="project-label">PRODUK 05</span>
+        <h3>Tissue Full Set</h3>
+        <p>Paket perlengkapan pembersih untuk pemasangan pelindung layar, hydrogel, dan tempered glass, berisi tisu basah, kain kering, stiker pemandu, dan stiker penyerap debu.</p>
+      </div>
+      <div class="project-card">
+        <img class="project-img" src="images/portable-mini-fan.jpeg" alt="Kipas mini portabel lipat yang dapat berfungsi sebagai dudukan ponsel" loading="lazy">
+        <span class="project-label">PRODUK 06</span>
+        <h3>Portable Mini Fan</h3>
+        <p>Kipas angin mini portabel yang praktis dibawa, dapat diletakkan di atas meja, serta dilengkapi dudukan ponsel.</p>
+      </div>
+    </div>
+    <p class="notice">Nama pelanggan, jumlah pesanan, dan detail transaksi tidak kami tampilkan untuk menjaga kerahasiaan. Hubungi kami untuk informasi spesifikasi dan ketersediaan produk.</p>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-title">
+      <small>CARA KERJA</small>
+      <h2>Proses Pemesanan yang Mudah dan Fleksibel</h2>
+      <p>Alur pemesanan yang jelas, mulai dari konsultasi kebutuhan hingga pengiriman.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <strong>01</strong>
+        <h3>Konsultasi Kebutuhan</h3>
+        <p>Anda menyampaikan produk dan spesifikasi yang dibutuhkan.</p>
+      </div>
+      <div class="process-item">
+        <strong>02</strong>
+        <h3>Pencarian Produk</h3>
+        <p>Kami mencarikan produk yang sesuai dengan permintaan Anda.</p>
+      </div>
+      <div class="process-item">
+        <strong>03</strong>
+        <h3>Penawaran Harga</h3>
+        <p>Kami mengirimkan penawaran harga beserta estimasi waktu pengadaan.</p>
+      </div>
+      <div class="process-item">
+        <strong>04</strong>
+        <h3>Persetujuan Pesanan</h3>
+        <p>Anda menyetujui penawaran serta ketentuan pesanan.</p>
+      </div>
+      <div class="process-item">
+        <strong>05</strong>
+        <h3>Pengadaan &amp; Pengiriman</h3>
+        <p>Pesanan diproses dan dikirim sesuai kesepakatan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <small style="color:#e0c18c;letter-spacing:2px">MARI BEKERJA SAMA</small>
+    <h2>Sedang Mencari Produk yang Tepat?</h2>
+    <p>Ceritakan produk yang Anda butuhkan melalui WhatsApp. Tim kami akan membantu mencarikan solusi pengadaan yang sesuai.</p>
+    <a class="btn" href="https://wa.me/6282260123235" target="_blank" rel="noopener noreferrer">Hubungi Kami via WhatsApp →</a>
+    <p>Email: <a href="mailto:zonaacchp@gmail.com">zonaacchp@gmail.com</a></p>
+    <div class="social">
+      <p class="social-intro">Temukan juga toko dan akun resmi kami, Kedai Roxy, di marketplace dan media sosial.</p>
+      <div class="social-group">
+        <small>BELANJA DI MARKETPLACE</small>
+        <ul class="social-links">
+          <li><a href="https://id.shp.ee/qjfC5qNE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Shopee</span></a></li>
+          <li><a href="https://tk.tokopedia.com/ZSbRrvF1v/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Tokopedia</span></a></li>
+          <li><a href="https://vt.tiktok.com/ZStNUexUy/?page=Mall" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>TikTok Shop</span></a></li>
+        </ul>
+      </div>
+      <div class="social-group">
+        <small>IKUTI KAMI</small>
+        <ul class="social-links">
+          <li><a href="https://www.instagram.com/kedairoxy?stkn=eDZmb3hpa2Vrd29k" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>Instagram</span></a></li>
+          <li><a href="https://www.tiktok.com/@kedairoxy?_r=1&amp;_t=ZS-9A0AXt8C5Yn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg><span>TikTok</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Zona Accessories. Hak cipta dilindungi.</p>
+  <p>Menghubungkan Bisnis dengan Produk yang Dibutuhkan</p>
+  <p>Grosir | Pencarian Produk | Pengadaan Produk | Pre-Order</p>
+  <p class="footer-links"><a href="https://id.shp.ee/qjfC5qNE" target="_blank" rel="noopener noreferrer">Shopee</a> · <a href="https://tk.tokopedia.com/ZSbRrvF1v/" target="_blank" rel="noopener noreferrer">Tokopedia</a> · <a href="https://vt.tiktok.com/ZStNUexUy/?page=Mall" target="_blank" rel="noopener noreferrer">TikTok Shop</a> · <a href="https://www.instagram.com/kedairoxy?stkn=eDZmb3hpa2Vrd29k" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@kedairoxy?_r=1&amp;_t=ZS-9A0AXt8C5Yn" target="_blank" rel="noopener noreferrer">TikTok</a></p>
+</footer>
+
+</body>
+</html>
